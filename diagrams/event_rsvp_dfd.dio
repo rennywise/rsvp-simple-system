@@ -1,0 +1,292 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="DFD Level 1 - Event RSVP System" id="event-rsvp-dfd-l1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ── EXTERNAL ENTITIES ── -->
+        <mxCell id="admin" value="Admin" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontSize=13;fontStyle=1;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="60" y="180" width="120" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="user" value="User / Invitee" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontSize=13;fontStyle=1;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="60" y="620" width="120" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- ── PROCESSES ── -->
+        <mxCell id="p1" value="P1&#xa;User Authentication" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#dae8fc;fontSize=12;fontStyle=1;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="330" y="90" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="P2&#xa;Manage Events" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#dae8fc;fontSize=12;fontStyle=1;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="330" y="240" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" value="P3&#xa;Send Invitations" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#dae8fc;fontSize=12;fontStyle=1;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="330" y="400" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4" value="P4&#xa;Submit RSVP Response" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#dae8fc;fontSize=12;fontStyle=1;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="330" y="570" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p5" value="P5&#xa;Mark Attendance" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#dae8fc;fontSize=12;fontStyle=1;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="620" y="400" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p6" value="P6&#xa;View Analytics &amp; Reports" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#dae8fc;fontSize=12;fontStyle=1;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="620" y="180" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ── DATA STORES ── -->
+        <mxCell id="d1" value="D1   Users Records" style="shape=partialRectangle;whiteSpace=wrap;html=1;right=0;strokeColor=#000000;fillColor=#ffffff;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="940" y="100" width="220" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="D2   Events Records" style="shape=partialRectangle;whiteSpace=wrap;html=1;right=0;strokeColor=#000000;fillColor=#ffffff;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="940" y="255" width="220" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="D3   RSVP Records" style="shape=partialRectangle;whiteSpace=wrap;html=1;right=0;strokeColor=#000000;fillColor=#ffffff;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="940" y="415" width="220" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="d4" value="D4   Attendance Records" style="shape=partialRectangle;whiteSpace=wrap;html=1;right=0;strokeColor=#000000;fillColor=#ffffff;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="940" y="585" width="220" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- ── EDGES: Admin → P1 ── -->
+        <mxCell id="e1" value="Login Credentials" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1" source="admin" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Admin → P2 -->
+        <mxCell id="e2" value="Event Details" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1" source="admin" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Admin → P3 -->
+        <mxCell id="e3" value="Select Users &amp; Event" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1" source="admin" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Admin → P5 -->
+        <mxCell id="e4" value="Attendance Data" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="202" as="sourcePoint"/>
+            <mxPoint x="620" y="430" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="270" y="202"/>
+              <mxPoint x="270" y="430"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin → P6 -->
+        <mxCell id="e5" value="View Report Request" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1" source="admin" target="p6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- User → P1 -->
+        <mxCell id="e6" value="Login Credentials" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1" source="user" target="p1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="642"/>
+              <mxPoint x="250" y="120"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- User → P4 -->
+        <mxCell id="e7" value="RSVP Response" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1" source="user" target="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- P1 ↔ D1 -->
+        <mxCell id="e8" value="Verify User" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="120" as="sourcePoint"/>
+            <mxPoint x="940" y="120" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="User Data" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="135" as="sourcePoint"/>
+            <mxPoint x="490" y="135" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P2 ↔ D2 -->
+        <mxCell id="e10" value="Store Event" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="265" as="sourcePoint"/>
+            <mxPoint x="940" y="265" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="Event Records" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="280" as="sourcePoint"/>
+            <mxPoint x="490" y="280" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P3 → D3 (Insert Pending RSVP) -->
+        <mxCell id="e12" value="Create Invite (Pending)" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="430" as="sourcePoint"/>
+            <mxPoint x="940" y="430" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- D1 → P3 (User list for selecting invitees) -->
+        <mxCell id="e13" value="User List" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="115" as="sourcePoint"/>
+            <mxPoint x="490" y="410" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="870" y="115"/>
+              <mxPoint x="870" y="410"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- D2 → P3 (Event list) -->
+        <mxCell id="e14" value="Event List" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="270" as="sourcePoint"/>
+            <mxPoint x="490" y="415" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="860" y="270"/>
+              <mxPoint x="860" y="415"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P4 ↔ D3 -->
+        <mxCell id="e15" value="Save Response" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="590" as="sourcePoint"/>
+            <mxPoint x="940" y="440" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="700" y="590"/>
+              <mxPoint x="700" y="440"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="Invite / Current Status" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="455" as="sourcePoint"/>
+            <mxPoint x="490" y="600" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="710" y="455"/>
+              <mxPoint x="710" y="600"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P4 → User (Notification) -->
+        <mxCell id="e17" value="RSVP Confirmation" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="330" y="605" as="sourcePoint"/>
+            <mxPoint x="180" y="642" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P5 → D4 -->
+        <mxCell id="e18" value="Save Attendance" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="430" as="sourcePoint"/>
+            <mxPoint x="940" y="600" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="880" y="430"/>
+              <mxPoint x="880" y="600"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- D3 → P5 (RSVP list for marking) -->
+        <mxCell id="e19" value="RSVP List" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="435" as="sourcePoint"/>
+            <mxPoint x="780" y="435" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- D3 → P6 -->
+        <mxCell id="e20" value="RSVP Data" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="420" as="sourcePoint"/>
+            <mxPoint x="780" y="200" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="920" y="420"/>
+              <mxPoint x="920" y="200"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- D4 → P6 -->
+        <mxCell id="e21" value="Attendance Data" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="600" as="sourcePoint"/>
+            <mxPoint x="780" y="210" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="930" y="600"/>
+              <mxPoint x="930" y="210"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P6 → Admin (Reports) -->
+        <mxCell id="e22" value="Analytics Report" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="620" y="200" as="sourcePoint"/>
+            <mxPoint x="180" y="200" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P3 → User (Invitation Notification) -->
+        <mxCell id="e23" value="Invitation Notification" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="330" y="450" as="sourcePoint"/>
+            <mxPoint x="180" y="642" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="240" y="450"/>
+              <mxPoint x="240" y="642"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- D2 → P6 -->
+        <mxCell id="e24" value="Event Records" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="260" as="sourcePoint"/>
+            <mxPoint x="780" y="195" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="910" y="260"/>
+              <mxPoint x="910" y="195"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P2 → D1 (Admin creates users) -->
+        <mxCell id="e25" value="New User Account" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="255" as="sourcePoint"/>
+            <mxPoint x="940" y="115" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="850" y="255"/>
+              <mxPoint x="850" y="115"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P5 → Admin (Confirmation) -->
+        <mxCell id="e26" value="Attendance Saved" style="endArrow=classic;html=1;rounded=0;strokeColor=#000000;fontSize=10;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="620" y="445" as="sourcePoint"/>
+            <mxPoint x="180" y="215" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="560" y="445"/>
+              <mxPoint x="560" y="500"/>
+              <mxPoint x="220" y="500"/>
+              <mxPoint x="220" y="215"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

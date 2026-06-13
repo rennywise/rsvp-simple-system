@@ -1,0 +1,59 @@
+// Event RSVP and Attendance Management System
+// ERD for dbdiagram.io — paste this into https://dbdiagram.io/d
+// Members: LUCERO, John Renwel R. | CORREA, Justin
+// IT Elective 3 | Ms. Image Marie Y. Maiquez
+
+Table users {
+  user_id    int          [pk, increment, note: 'Primary Key']
+  name       varchar(100) [not null, note: 'Full name of the user']
+  email      varchar(100) [not null, unique, note: 'Unique email address']
+  password   varchar(255) [not null, note: 'Hashed password (bcrypt)']
+  role       varchar(20)  [not null, default: 'invitee', note: 'admin or invitee']
+  created_at timestamp    [default: `now()`, note: 'Account creation date']
+
+  Note: 'Stores all system users — both admins and invitees'
+}
+
+Table events {
+  event_id      int          [pk, increment, note: 'Primary Key']
+  title         varchar(150) [not null, note: 'Name of the event']
+  description   text         [note: 'Detailed event description']
+  date          date         [not null, note: 'Date of the event']
+  time          time         [not null, note: 'Time of the event']
+  location      varchar(150) [note: 'Venue or location']
+  created_by    int          [not null, ref: > users.user_id, note: 'FK — Admin who created the event']
+  created_at    timestamp    [default: `now()`]
+  status        varchar(20)  [not null, default: 'upcoming', note: 'active, upcoming, or completed']
+  max_attendees int          [not null, default: 100, note: 'Maximum capacity']
+
+  Note: 'Stores all events created by the admin'
+}
+
+Table rsvp {
+  rsvp_id      int       [pk, increment, note: 'Primary Key']
+  event_id     int       [not null, ref: > events.event_id, note: 'FK — Which event']
+  user_id      int       [not null, ref: > users.user_id, note: 'FK — Which user responded']
+  response     varchar(20) [not null, default: 'Pending', note: 'Attending, Not Attending, Maybe, Pending']
+  responded_at timestamp [default: `now()`, note: 'When the user last changed their response']
+  created_at   timestamp [default: `now()`, note: 'When the invite/RSVP was first created']
+
+  indexes {
+    (event_id, user_id) [unique, name: 'unique_rsvp']
+  }
+
+  Note: 'Stores RSVP responses. Pending = invited but not yet responded'
+}
+
+Table attendance {
+  attendance_id int       [pk, increment, note: 'Primary Key']
+  user_id       int       [not null, ref: > users.user_id, note: 'FK — Which user']
+  event_id      int       [not null, ref: > events.event_id, note: 'FK — Which event']
+  status        varchar(10) [default: 'Present', note: 'Present or Absent']
+  marked_at     timestamp [default: `now()`, note: 'When attendance was recorded by admin']
+
+  indexes {
+    (user_id, event_id) [unique, name: 'unique_attendance']
+  }
+
+  Note: 'Stores actual physical attendance marked by the admin on event day'
+}
